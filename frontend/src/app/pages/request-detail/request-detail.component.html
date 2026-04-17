@@ -1,0 +1,54 @@
+<section class="page">
+  <a routerLink="/requests" class="back-link">← К списку заявок</a>
+
+  <p *ngIf="isLoading">Загрузка...</p>
+  <p class="error" *ngIf="error">{{ error }}</p>
+
+  <ng-container *ngIf="request as currentRequest">
+    <div class="card">
+      <h1>{{ currentRequest.title }}</h1>
+      <p><strong>Категория:</strong> {{ currentRequest.category }}</p>
+      <p><strong>Макс. цена:</strong> {{ currentRequest.maxPrice | number: '1.0-2' }}</p>
+      <p>
+        <strong>Статус:</strong>
+        <span class="status-badge" [ngClass]="currentRequest.status.toLowerCase()">
+          {{ currentRequest.status }}
+        </span>
+      </p>
+      <button
+        class="btn primary"
+        type="button"
+        (click)="startMatching()"
+        [disabled]="currentRequest.status === 'MATCHING' || isMatching"
+      >
+        {{ isMatching ? 'Запуск...' : 'Запустить подбор' }}
+      </button>
+    </div>
+
+    <div class="card" *ngIf="currentRequest.status === 'MATCHED'">
+      <h2>Найденные предложения</h2>
+
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Поставщик</th>
+            <th>Продукт</th>
+            <th>Цена</th>
+            <th>Характеристики</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let offer of offers">
+            <td>{{ offer.supplierName }}</td>
+            <td>{{ offer.productName }}</td>
+            <td>{{ offer.price | number: '1.0-2' }}</td>
+            <td>{{ formatSpecifications(offer) }}</td>
+          </tr>
+          <tr *ngIf="offers.length === 0">
+            <td colspan="4" class="empty">Подходящие предложения не найдены</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </ng-container>
+</section>

@@ -1,0 +1,72 @@
+.page {
+  padding: 1rem;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.table th,
+.table td {
+  border-bottom: 1px solid #e5e7eb;
+  padding: 0.75rem;
+  text-align: left;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  color: #111827;
+  text-decoration: none;
+  background: #f9fafb;
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #fff;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.status-badge.pending {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.status-badge.matching {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-badge.matched {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.error {
+  color: #b91c1c;
+}
+
+.empty {
+  text-align: center;
+  color: #6b7280;
+}

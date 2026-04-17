@@ -1,0 +1,31 @@
+CREATE TABLE IF NOT EXISTS requests (
+    id BIGSERIAL PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    category VARCHAR(100) NOT NULL,
+    max_price NUMERIC(15,2) NOT NULL,
+    status VARCHAR(50) NOT NULL DEFAULT 'PENDING',
+    created_at TIMESTAMP NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS request_specifications (
+    id BIGSERIAL PRIMARY KEY,
+    request_id BIGINT NOT NULL REFERENCES requests(id) ON DELETE CASCADE,
+    name VARCHAR(100) NOT NULL,
+    operator VARCHAR(10) NOT NULL,
+    value VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS offers (
+    id BIGSERIAL PRIMARY KEY,
+    request_id BIGINT NOT NULL REFERENCES requests(id),
+    supplier_name VARCHAR(255) NOT NULL,
+    product_name VARCHAR(255) NOT NULL,
+    price NUMERIC(15,2) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS offer_specifications (
+    id BIGSERIAL PRIMARY KEY,
+    offer_id BIGINT NOT NULL REFERENCES offers(id) ON DELETE CASCADE,
+    name VARCHAR(100) NOT NULL,
+    value VARCHAR(255) NOT NULL
+);

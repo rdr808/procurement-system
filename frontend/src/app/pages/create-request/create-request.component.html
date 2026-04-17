@@ -1,0 +1,63 @@
+<section class="page">
+  <h1>Создание заявки</h1>
+
+  <form [formGroup]="form" (ngSubmit)="save()" class="form">
+    <label>
+      Название
+      <input type="text" formControlName="title" />
+    </label>
+    <p class="error" *ngIf="form.controls.title.touched && form.controls.title.invalid">
+      Укажите название заявки
+    </p>
+
+    <label>
+      Категория
+      <input type="text" formControlName="category" />
+    </label>
+    <p class="error" *ngIf="form.controls.category.touched && form.controls.category.invalid">
+      Укажите категорию
+    </p>
+
+    <label>
+      Макс. цена
+      <input type="number" min="1" formControlName="maxPrice" />
+    </label>
+    <p class="error" *ngIf="form.controls.maxPrice.touched && form.controls.maxPrice.hasError('required')">
+      Укажите максимальную цену
+    </p>
+    <p class="error" *ngIf="form.controls.maxPrice.touched && form.controls.maxPrice.hasError('min')">
+      Цена должна быть больше 0
+    </p>
+
+    <div class="specs-header">
+      <h2>Характеристики</h2>
+      <button type="button" class="btn" (click)="addSpecification()">Добавить характеристику</button>
+    </div>
+
+    <div formArrayName="specifications" class="spec-list">
+      <div
+        class="spec-row"
+        *ngFor="let specification of specifications.controls; let i = index"
+        [formGroupName]="i"
+      >
+        <input type="text" placeholder="name" formControlName="name" />
+        <select formControlName="operator">
+          <option value=">=">>=</option>
+          <option value="<=">&lt;=</option>
+          <option value="=">=</option>
+        </select>
+        <input type="text" placeholder="value" formControlName="value" />
+        <button type="button" class="btn danger" (click)="removeSpecification(i)">Удалить</button>
+      </div>
+    </div>
+
+    <p class="error" *ngIf="error">{{ error }}</p>
+
+    <div class="actions">
+      <button type="submit" class="btn primary" [disabled]="isSaving || form.invalid">
+        {{ isSaving ? 'Сохранение...' : 'Сохранить' }}
+      </button>
+      <a routerLink="/requests" class="btn">Отмена</a>
+    </div>
+  </form>
+</section>
